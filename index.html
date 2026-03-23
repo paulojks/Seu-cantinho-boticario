@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seu Cantinho Boti · Revendedora O Boticário</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rose:     #c0736a;
+      --rose-lt:  #e8b4ae;
+      --rose-pale:#fdf0ee;
+      --gold:     #b8965a;
+      --gold-lt:  #e8d5b0;
+      --cream:    #fdf8f3;
+      --off-white:#fffcf9;
+      --dark:     #1c1410;
+      --mid:      #5a4a42;
+      --light-txt:#9c8880;
+      --border:   #ede0d8;
+      --wpp:      #25d366;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── STICKY NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(253,248,243,0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.5px;
+      transition: color 0.4s;
+    }
+    .nav-logo span { color: var(--rose-lt); font-style: italic; transition: color 0.4s; }
+    nav.scrolled .nav-logo { color: var(--dark); }
+    nav.scrolled .nav-logo span { color: var(--rose); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--wpp);
+      color: white;
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.4); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 60px 80px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 80%, #3d1f18 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 20%, #2a1a14 0%, transparent 50%);
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(192,115,106,0.04) 40px,
+        rgba(192,115,106,0.04) 41px
+      );
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--rose-lt);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 400;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: var(--rose);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 5.5vw, 78px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.05;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.35s forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--rose-lt);
+    }
+
+    .hero-desc {
+      margin-top: 24px;
+      color: rgba(255,255,255,0.5);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.75;
+      max-width: 380px;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.5s forwards;
+    }
+
+    .hero-actions {
+      margin-top: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-start;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.65s forwards;
+    }
+
+    .btn-wpp {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--wpp);
+      color: white;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      font-size: 16px;
+      padding: 16px 36px;
+      border-radius: 60px;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 8px 28px rgba(37,211,102,0.35);
+    }
+    .btn-wpp:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(37,211,102,0.5); }
+    .btn-wpp svg { width: 20px; height: 20px; fill: white; flex-shrink: 0; }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.55);
+      font-size: 14px;
+      text-decoration: none;
+      transition: color 0.3s;
+      font-weight: 300;
+    }
+    .btn-outline:hover { color: rgba(255,255,255,0.9); }
+    .btn-outline::after { content: '↓'; font-size: 16px; }
+
+    .hero-right {
+      background: var(--rose-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 70% at 60% 40%, #f5dbd7 0%, transparent 65%),
+        radial-gradient(ellipse 50% 50% at 10% 90%, #e8c4be 0%, transparent 50%);
+    }
+
+    .perfume-showcase {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.5s forwards;
+    }
+
+    .perfume-orb {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff 0%, var(--rose-pale) 40%, var(--rose-lt) 100%);
+      margin: 0 auto 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 100px;
+      box-shadow:
+        0 0 0 1px rgba(192,115,106,0.15),
+        0 30px 80px rgba(192,115,106,0.25),
+        inset 0 -20px 40px rgba(192,115,106,0.1);
+      position: relative;
+      animation: orb-float 6s ease-in-out infinite;
+    }
+
+    @keyframes orb-float {
+      0%, 100% { transform: translateY(0); box-shadow: 0 0 0 1px rgba(192,115,106,0.15), 0 30px 80px rgba(192,115,106,0.25), inset 0 -20px 40px rgba(192,115,106,0.1); }
+      50% { transform: translateY(-14px); box-shadow: 0 0 0 1px rgba(192,115,106,0.15), 0 50px 100px rgba(192,115,106,0.3), inset 0 -20px 40px rgba(192,115,106,0.1); }
+    }
+
+    .orb-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(192,115,106,0.2);
+      animation: ring-pulse 4s ease-in-out infinite;
+    }
+    .orb-ring:nth-child(1) { inset: -20px; animation-delay: 0s; }
+    .orb-ring:nth-child(2) { inset: -40px; animation-delay: 1s; }
+
+    @keyframes ring-pulse {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 0.2; transform: scale(1.03); }
+    }
+
+    .showcase-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .showcase-sub {
+      font-size: 13px;
+      color: var(--light-txt);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    /* ─── DIVIDER ─── */
+    .ornament {
+      text-align: center;
+      padding: 48px 24px;
+      background: var(--off-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      color: var(--rose-lt);
+      font-size: 18px;
+    }
+    .ornament-line {
+      flex: 1;
+      max-width: 200px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--rose-lt), transparent);
+    }
+    .ornament-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--light-txt);
+    }
+
+    /* ─── CATEGORIES ─── */
+    .categories {
+      background: var(--off-white);
+      padding: 60px 40px 80px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4vw, 50px);
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.15;
+    }
+
+    .sec-title em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .cat-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 28px 36px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .cat-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 0;
+      background: linear-gradient(to top, var(--rose-pale), transparent);
+      transition: height 0.4s ease;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--rose-lt);
+      box-shadow: 0 24px 60px rgba(192,115,106,0.15);
+    }
+    .cat-card:hover::before { height: 100%; }
+
+    .cat-icon {
+      font-size: 48px;
+      margin-bottom: 18px;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cat-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cat-desc {
+      font-size: 13px;
+      color: var(--light-txt);
+      font-weight: 300;
+      line-height: 1.6;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cat-arrow {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--rose);
+      font-size: 20px;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.3s;
+    }
+    .cat-card:hover .cat-arrow { transform: translateX(6px); }
+
+    /* ─── WHY ─── */
+    .why {
+      background: var(--dark);
+      padding: 80px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 0% 100%, #3d1f18 0%, transparent 55%),
+        radial-gradient(ellipse 40% 40% at 100% 0%, #2a1814 0%, transparent 45%);
+    }
+
+    .why-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .why .section-header { margin-bottom: 52px; }
+    .why .tag { color: var(--rose-lt); }
+    .why .sec-title { color: #fff; }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2px;
+    }
+
+    .why-item {
+      background: rgba(255,255,255,0.04);
+      padding: 36px 28px;
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: background 0.3s;
+      text-align: center;
+    }
+    .why-item:hover { background: rgba(192,115,106,0.1); }
+
+    .why-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .why-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .why-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      font-weight: 300;
+      line-height: 1.65;
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials {
+      background: var(--rose-pale);
+      padding: 80px 40px;
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .test-card {
+      background: white;
+      border-radius: 20px;
+      padding: 32px 28px;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .test-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 64px;
+      color: var(--rose-lt);
+      line-height: 0.6;
+      margin-bottom: 16px;
+    }
+
+    .test-text {
+      font-size: 15px;
+      color: var(--mid);
+      font-weight: 300;
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    .test-author {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .test-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose-lt), var(--rose));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .test-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .test-stars {
+      font-size: 12px;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    /* ─── CTA FINAL ─── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--rose) 0%, #a05850 100%);
+      padding: 80px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 30px,
+        rgba(255,255,255,0.03) 30px,
+        rgba(255,255,255,0.03) 31px
+      );
+    }
+
+    .cta-section .tag { color: rgba(255,255,255,0.6); }
+
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 4.5vw, 58px);
+      font-weight: 700;
+      color: white;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-desc {
+      color: rgba(255,255,255,0.7);
+      font-weight: 300;
+      font-size: 17px;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-wpp-lg {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: white;
+      color: var(--dark);
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      font-size: 18px;
+      padding: 20px 48px;
+      border-radius: 60px;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
+    }
+    .btn-wpp-lg:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .btn-wpp-lg svg { width: 22px; height: 22px; fill: var(--wpp); flex-shrink: 0; }
+
+    /* ─── LOJAS / LINKS ─── */
+    .lojas-section {
+      background: var(--cream);
+      padding: 80px 40px;
+    }
+
+    .lojas-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .loja-card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 28px;
+      text-decoration: none;
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .loja-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--rose-lt), var(--rose));
+      transform: scaleY(0);
+      transition: transform 0.35s ease;
+      border-radius: 4px 0 0 4px;
+    }
+
+    .loja-card:hover {
+      transform: translateX(6px);
+      border-color: var(--rose-lt);
+      box-shadow: 0 12px 40px rgba(192,115,106,0.12);
+    }
+    .loja-card:hover::before { transform: scaleY(1); }
+
+    .loja-destaque {
+      background: var(--rose-pale);
+      border-color: var(--rose-lt);
+    }
+
+    .loja-icon {
+      font-size: 36px;
+      flex-shrink: 0;
+      width: 60px;
+      height: 60px;
+      background: var(--cream);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+    }
+
+    .loja-destaque .loja-icon {
+      background: white;
+    }
+
+    .loja-info { flex: 1; }
+
+    .loja-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .loja-desc {
+      font-size: 14px;
+      color: var(--light-txt);
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    .loja-arrow {
+      font-size: 22px;
+      color: var(--rose);
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+    .loja-card:hover .loja-arrow { transform: translateX(5px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark);
+      padding: 36px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.7);
+    }
+    .footer-logo span { color: var(--rose-lt); font-style: italic; }
+
+    .footer-text {
+      font-size: 13px;
+      color: rgba(255,255,255,0.3);
+      font-weight: 300;
+    }
+
+    /* ─── FLOAT WPP BUTTON ─── */
+    .float-wpp {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--wpp);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+      z-index: 200;
+      text-decoration: none;
+      transition: all 0.3s;
+      animation: pulse-wpp 3s ease infinite;
+    }
+    .float-wpp:hover { transform: scale(1.1); }
+    .float-wpp svg { width: 28px; height: 28px; fill: white; }
+
+    @keyframes pulse-wpp {
+      0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.5); }
+      50% { box-shadow: 0 6px 40px rgba(37,211,102,0.75), 0 0 0 8px rgba(37,211,102,0.1); }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 110px 28px 60px; }
+      .hero-right { padding: 48px 28px 64px; display: none; }
+      .hero-left { min-height: 100vh; }
+      .cat-grid { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; text-align: center; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .cat-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">Seu Cantinho <span>Boti</span></div>
+  <a href="https://wa.me/5585985741942?text=Ol%C3%A1!%20Vi%20seu%20site%20e%20gostaria%20de%20ver%20os%20produtos%20O%20Botic%C3%A1rio%20%F0%9F%8C�" class="nav-cta" target="_blank">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Falar no WhatsApp
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-pattern"></div>
+    <div class="hero-eyebrow">Revendedora Oficial · O Boticário</div>
+    <h1 class="hero-title">
+      Beleza que<br>
+      você <em>merece,</em><br>
+      na sua porta.
+    </h1>
+    <p class="hero-desc">
+      Perfumes, maquiagem, skincare e muito mais dos melhores produtos O Boticário — com atendimento personalizado e entrega na sua região.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5585985741942?text=Ol%C3%A1!%20Quero%20ver%20os%20produtos%20O%20Botic%C3%A1rio%20%F0%9F%8C8" class="btn-wpp" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Peça pelo WhatsApp
+      </a>
+      <a href="#categorias" class="btn-outline">Ver os produtos</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="perfume-showcase">
+      <div class="perfume-orb">
+        <div class="orb-ring"></div>
+        <div class="orb-ring"></div>
+        🌸
+      </div>
+      <div class="showcase-label">Produtos Originais</div>
+      <div class="showcase-sub">O Boticário · Linha Completa</div>
+    </div>
+  </div>
+</section>
+
+<!-- ORNAMENT -->
+<div class="ornament">
+  <div class="ornament-line"></div>
+  <span class="ornament-text">Produtos originais com atendimento especial</span>
+  <div class="ornament-line"></div>
+</div>
+
+<!-- CATEGORIAS -->
+<section class="categories" id="categorias">
+  <div class="section-header reveal">
+    <span class="tag">O que temos para você</span>
+    <h2 class="sec-title">Nossa <em>linha completa</em><br>de produtos</h2>
+  </div>
+  <div class="cat-grid">
+    <a href="https://wa.me/5585985741942?text=Ol%C3%A1!%20Quero%20ver%20os%20perfumes%20O%20Botic%C3%A1rio%20%F0%9F%8C8" class="cat-card reveal" target="_blank" style="transition-delay:0.05s">
+      <span class="cat-icon">🌺</span>
+      <div class="cat-name">Perfumes</div>
+      <p class="cat-desc">Fragrâncias marcantes para todos os momentos e ocasiões.</p>
+      <span class="cat-arrow">→</span>
+    </a>
+    <a href="https://wa.me/5585985741942?text=Ol%C3%A1!%20Quero%20ver%20as%20maquiagens%20O%20Botic%C3%A1rio%20%F0%9F%92%84" class="cat-card reveal" target="_blank" style="transition-delay:0.1s">
+      <span class="cat-icon">💄</span>
+      <div class="cat-name">Maquiagem</div>
+      <p class="cat-desc">Batom, base, sombra e tudo que realça sua beleza natural.</p>
+      <span class="cat-arrow">→</span>
+    </a>
+    <a href="https://wa.me/5585985741942?text=Ol%C3%A1!%20Quero%20ver%20os%20produtos%20de%20skincare%20O%20Botic%C3%A1rio%20%E2%9C%A8" class="cat-card reveal" target="_blank" style="transition-delay:0.15s">
+      <span class="cat-icon">✨</span>
+      <div class="cat-name">Skin Care</div>
+      <p class="cat-desc">Cuidados com o rosto: hidratantes, sérum, protetor solar e mais.</p>
+      <span class="cat-arrow">→</span>
+    </a>
+    <a href="https://wa.me/5585985741942?text=Ol%C3%A1!%20Quero%20ver%20os%20produtos%20de%20corpo%20e%20banho%20O%20Botic%C3%A1rio%20%F0%9F%9B%81" class="cat-card reveal" target="_blank" style="transition-delay:0.2s">
+      <span class="cat-icon">🛁</span>
+      <div class="cat-name">Corpo & Banho</div>
+      <p class="cat-desc">Hidratantes, sabonetes, óleos e cuidados para o corpo todo.</p>
+      <span class="cat-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- POR QUE COMPRAR -->
+<section class="why">
+  <div class="why-inner">
+    <div class="section-header reveal">
+      <span class="tag">Por que comprar aqui</span>
+      <h2 class="sec-title" style="color:#fff">Experiência <em style="color:var(--rose-lt)">única</em> em cada compra</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <span class="why-icon">💯</span>
+        <div class="why-title">100% Original</div>
+        <p class="why-desc">Produtos oficiais O Boticário com garantia de autenticidade.</p>
+      </div>
+      <div class="why-item reveal" style="transition-delay:0.1s">
+        <span class="why-icon">🚀</span>
+        <div class="why-title">Entrega Rápida</div>
+        <p class="why-desc">Entrego na sua porta com agilidade e cuidado em Fortaleza.</p>
+      </div>
+      <div class="why-item reveal" style="transition-delay:0.2s">
+        <span class="why-icon">💬</span>
+        <div class="why-title">Atendimento VIP</div>
+        <p class="why-desc">Te ajudo a escolher o produto certo para o seu perfil.</p>
+      </div>
+      <div class="why-item reveal" style="transition-delay:0.3s">
+        <span class="why-icon">🎁</span>
+        <div class="why-title">Promoções Exclusivas</div>
+        <p class="why-desc">Ofertas especiais, kits e lançamentos direto no seu WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="testimonials">
+  <div class="section-header reveal">
+    <span class="tag">O que dizem as clientes</span>
+    <h2 class="sec-title">Quem comprou, <em>aprovou</em></h2>
+  </div>
+  <div class="test-grid">
+    <div class="test-card reveal">
+      <div class="test-quote">"</div>
+      <p class="test-text">Amei o atendimento! Ela me indicou o perfume perfeito e chegou super rápido. Já virei cliente fiel!</p>
+      <div class="test-author">
+        <div class="test-avatar">😊</div>
+        <div>
+          <div class="test-name">Ana Paula</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card reveal" style="transition-delay:0.1s">
+      <div class="test-quote">"</div>
+      <p class="test-text">Os produtos são todos originais e o preço é ótimo. Compro sempre pelo WhatsApp, super prático!</p>
+      <div class="test-author">
+        <div class="test-avatar">🌸</div>
+        <div>
+          <div class="test-name">Fernanda Lima</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card reveal" style="transition-delay:0.2s">
+      <div class="test-quote">"</div>
+      <p class="test-text">Minha pele mudou completamente com o skincare que ela indicou. Recomendo a todas!</p>
+      <div class="test-author">
+        <div class="test-avatar">💆</div>
+        <div>
+          <div class="test-name">Juliana Matos</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LINKS DA LOJA -->
+<section class="lojas-section">
+  <div class="section-header reveal">
+    <span class="tag">Compre agora online</span>
+    <h2 class="sec-title">Acesse a loja <em>diretamente</em></h2>
+  </div>
+  <div class="lojas-grid">
+    <a href="https://minhaloja.boticario.com.br/loja-pauloregis-25285356?utm_source=app_divulgar&utm_medium=divulgar_catalogo&utm_campaign=ciclo_atual" class="loja-card reveal" target="_blank">
+      <div class="loja-icon">📖</div>
+      <div class="loja-info">
+        <div class="loja-title">Catálogo Completo</div>
+        <p class="loja-desc">Veja todos os produtos disponíveis no ciclo atual com preços e detalhes.</p>
+      </div>
+      <div class="loja-arrow">→</div>
+    </a>
+    <a href="https://minhaloja.boticario.com.br/loja-pauloregis-25285356/categoria?category=promocao&utm_source=ab&utm_medium=promo" class="loja-card reveal" target="_blank" style="transition-delay:0.1s">
+      <div class="loja-icon">🔥</div>
+      <div class="loja-info">
+        <div class="loja-title">Promoções</div>
+        <p class="loja-desc">Aproveite as melhores ofertas e descontos especiais da loja.</p>
+      </div>
+      <div class="loja-arrow">→</div>
+    </a>
+    <a href="https://minhaloja.ouiparis.com/redirect/25285356?to=/campanha/semana-do-consumidor-2026&utm_source=ab&utm_medium=card_divulgar_consumidor" class="loja-card reveal loja-destaque" target="_blank" style="transition-delay:0.2s">
+      <div class="loja-icon">🎉</div>
+      <div class="loja-info">
+        <div class="loja-title">Semana do Consumidor</div>
+        <p class="loja-desc">Campanha especial Oui Paris com condições únicas e exclusivas.</p>
+      </div>
+      <div class="loja-arrow">→</div>
+    </a>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <span class="tag reveal">Atendimento pelo WhatsApp</span>
+  <h2 class="cta-title reveal">Pronta para se <em style="font-style:italic">cuidar?</em></h2>
+  <p class="cta-desc reveal">Fale agora e receba atendimento personalizado com os melhores produtos O Boticário.</p>
+  <a href="https://wa.me/5585985741942?text=Ol%C3%A1!%20Vi%20seu%20site%20e%20quero%20conhecer%20os%20produtos%20O%20Botic%C3%A1rio!%20%F0%9F%8C8" class="btn-wpp-lg reveal" target="_blank">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Quero Comprar Agora
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Seu Cantinho <span>Boti</span></div>
+  <div class="footer-text">Revendedora Oficial O Boticário · Fortaleza, CE</div>
+  <div class="footer-text">© 2024 · Todos os direitos reservados</div>
+</footer>
+
+<!-- BOTÃO FLUTUANTE -->
+<a href="https://wa.me/5585985741942?text=Ol%C3%A1!%20Vi%20seu%20site%20e%20gostaria%20de%20comprar%20produtos%20O%20Botic%C3%A1rio%20%F0%9F%8C8" class="float-wpp" target="_blank" title="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Sticky nav
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
